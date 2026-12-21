@@ -257,7 +257,7 @@ pub fn import_dump(config: &MWUtilConfig, args: DumpSubArgs) -> anyhow::Result<(
 
     spinner.next("Restarting MW container");
     Modules::Recreate(ContainerActionArgs {
-        container: Some(String::from(MEDIAWIKI_CONTAINER))
+        containers: vec![String::from(MEDIAWIKI_CONTAINER)]
     }).run(config)?;
     spinner.finish();
 
@@ -305,12 +305,12 @@ pub fn switch(config: &MWUtilConfig, args: SwitchArgs) -> anyhow::Result<()> {
 
     spinner.next("Stopping old container");
     Modules::Down(ContainerActionArgs {
-        container: Some(config.db_type.get_container_name().into())
+        containers: vec![config.db_type.get_container_name().into()]
     }).run(config)?;
 
     spinner.next("Starting new container");
     Modules::Up(ContainerActionArgs {
-        container: Some(args.to.get_container_name().into())
+        containers: vec![args.to.get_container_name().into()]
     }).run(config)?;
 
     spinner.next("Waiting for the database to be ready");
