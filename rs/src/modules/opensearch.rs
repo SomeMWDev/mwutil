@@ -42,7 +42,7 @@ fn disable(config: &MWUtilConfig) -> anyhow::Result<()> {
         )
     }
     Modules::Down(ContainerActionArgs {
-        container: Some(OPENSEARCH_CONTAINER.into())
+        containers: vec![OPENSEARCH_CONTAINER.into()]
     }).run(config)?;
     disable_profile(&mut config.clone(), OPENSEARCH_PROFILE)
 }
@@ -56,7 +56,7 @@ fn enable(config: &MWUtilConfig) -> anyhow::Result<()> {
         )
     }
     Modules::Up(ContainerActionArgs {
-        container: Some(OPENSEARCH_CONTAINER.into())
+        containers: vec![OPENSEARCH_CONTAINER.into()]
     }).run(config)?;
     enable_profile(&mut config.clone(), profile)
 }

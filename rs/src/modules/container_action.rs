@@ -8,15 +8,13 @@ use clap_complete::ArgValueCompleter;
 pub struct ContainerActionArgs {
     /// The container to perform the action on
     #[arg(add = ArgValueCompleter::new(container_completer))]
-    pub container: Option<String>,
+    pub containers: Vec<String>,
 }
 
 fn execute(config: &MWUtilConfig, args: ContainerActionArgs, compose_args: &[&str]) -> anyhow::Result<()> {
     let mut cmd = create_docker_compose_command(&config.base_dir);
     cmd.args(compose_args);
-    if let Some(container) = args.container {
-        cmd.arg(container);
-    }
+    cmd.args(args.containers);
     cmd.status()?;
     Ok(())
 }
