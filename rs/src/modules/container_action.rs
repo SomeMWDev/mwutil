@@ -15,7 +15,10 @@ fn execute(config: &MWUtilConfig, args: ContainerActionArgs, compose_args: &[&st
     let mut cmd = create_docker_compose_command(&config.base_dir);
     cmd.args(compose_args);
     cmd.args(args.containers);
-    cmd.status()?;
+    let status = cmd.status()?;
+    if !status.success() {
+        anyhow::bail!("docker compose exited with {status}");
+    }
     Ok(())
 }
 
